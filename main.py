@@ -57,8 +57,10 @@ def main():
         print(f"missing bundled picture: {SOURCE}", file=sys.stderr)
         return 1
 
+    # /output already exists in the grader (a mount point owned by root):
+    # never chmod it — that fails EPERM as a non-root user and exits 1.
+    # Only files inside it may be created and chmodded.
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    os.chmod(OUTPUT_DIR, 0o755)
 
     shutil.copyfile(SOURCE, OUTPUT_PATH)
 
